@@ -17,12 +17,11 @@ class ResponsiveContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final horizontal = AppBreakpoints.horizontalPadding(context);
-    final maxWidth = AppBreakpoints.maxContentWidth(context);
 
     return Align(
       alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: maxWidth),
+      child: SizedBox(
+        width: double.infinity,
         child: Padding(
           padding: padding ??
               EdgeInsets.symmetric(

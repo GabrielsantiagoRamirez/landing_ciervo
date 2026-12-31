@@ -1,0 +1,12 @@
+{
+  "name": "ciervo-landing-functions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Funciones serverless de Netlify para los formularios de registro de Ciervo Club (envío de correo con Nodemailer).",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.14"
+  }
+}

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/constants/content_constants.dart';
 import '../../../core/constants/url_constants.dart';
+import '../../../core/services/landing_actions.dart';
 import '../../../core/theme/app_breakpoints.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -151,6 +152,10 @@ class FooterSection extends StatelessWidget {
           FooterLink(
             label: 'Contacto',
             onTap: () => onNavTap('contact'),
+          ),
+          FooterLink(
+            label: ContentConstants.panelComerciosLabel,
+            onTap: () => LandingActions.openBusinessPanel(context),
           ),
         ],
       ),

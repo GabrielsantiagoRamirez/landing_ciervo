@@ -1,11 +1,10 @@
 abstract final class ContentConstants {
-  // Hero
-  static const String heroTitle =
-      'Descubre, reserva, compra y disfruta desde una sola aplicación.';
+  // Hero (orientado a conversión para comercios)
+  static const String heroTitle = 'Consigue más clientes con Ciervo';
   static const String heroSubtitle =
-      'Ciervo Club conecta personas, negocios y experiencias en una única plataforma. Descubre restaurantes, hoteles, eventos, promociones, domicilios y mucho más, todo desde una experiencia moderna, rápida y segura.';
-  static const String heroPrimaryCta = 'Reservar App';
-  static const String heroSecondaryCta = 'Explorar funcionalidades';
+      'Haz que nuevos clientes encuentren tu negocio cuando realmente te necesitan. Administra promociones, visibilidad y rendimiento desde un solo lugar.';
+  static const String heroPrimaryCta = 'Probar 90 días gratis';
+  static const String heroSecondaryCta = 'Explorar la demo';
   static const String merchantLoginCta = '¿Eres un comercio? Ingresa por aquí';
 
   // Presence
@@ -166,6 +165,117 @@ abstract final class ContentConstants {
     'Membresías.',
   ];
 
+  // Ciervo para Comercios (beneficios orientados a conversión)
+  static const String merchantsEyebrow = 'CIERVO PARA COMERCIOS';
+  static const String merchantsTitle = 'Consigue más clientes con Ciervo';
+  static const String merchantsDescription =
+      'Atrae clientes, administra tu negocio y aumenta tus ventas desde un solo ecosistema pensado para comercios en Colombia y Chile.';
+  static const List<MerchantBenefit> merchantBenefits = [
+    MerchantBenefit(
+      eyebrow: 'Marketplace inteligente',
+      title: 'Consigue más clientes todos los días',
+      description:
+          'Ciervo muestra tu negocio a las personas correctas según su ubicación, el horario y lo que están buscando en ese momento, aumentando tus oportunidades de venta sin invertir en publicidad.',
+    ),
+    MerchantBenefit(
+      eyebrow: 'Tu negocio bajo control',
+      title: 'Administra todo tu negocio desde un solo lugar',
+      description:
+          'Controla visitas, clientes, promociones, estadísticas y el rendimiento de tu negocio desde un panel administrativo moderno y fácil de usar.',
+    ),
+    MerchantBenefit(
+      eyebrow: 'Fidelización',
+      title: 'Haz que más personas descubran tu negocio',
+      description:
+          'Permite que más personas conozcan tu propuesta y encuentren razones claras para visitar tu establecimiento.',
+    ),
+    MerchantBenefit(
+      eyebrow: 'Clientes frecuentes',
+      title: 'Convierte clientes ocasionales en clientes fieles',
+      description:
+          'Crea promociones inteligentes, programas de fidelización y campañas personalizadas para que cada visita tenga una razón para regresar.',
+    ),
+    MerchantBenefit(
+      eyebrow: 'Promociones en tiempo real',
+      title: 'Promociones que generan ventas al instante',
+      description:
+          'Publica ofertas, eventos y promociones al instante para que aparezcan en el Marketplace y lleguen a las personas adecuadas justo cuando pueden aprovecharlas.',
+    ),
+  ];
+
+  // Horario / visibilidad
+  static const String scheduleEyebrow = 'VISIBILIDAD INTELIGENTE';
+  static const String scheduleTitle =
+      'Tu negocio siempre se muestra en el momento correcto';
+  static const String scheduleDescription =
+      'Elige cuándo quieres aparecer. Configura si tu negocio funciona de día, de noche o las 24 horas. Ciervo adapta automáticamente la visibilidad para mostrar tu negocio cuando realmente está disponible.';
+  static const List<String> scheduleModes = [
+    'Horario diurno',
+    'Horario nocturno',
+    'Abierto 24/7',
+  ];
+
+  // Demo interactiva
+  static const String demoEyebrow = 'PRUEBA ANTES DE REGISTRARTE';
+  static const String demoTitle = 'Explora Ciervo antes de registrarte';
+  static const String demoDescription =
+      'Usa estas cuentas de demostración para conocer el panel administrativo y la experiencia móvil. Puedes explorar, crear y probar sin registrar tu propio negocio todavía.';
+  static const String demoCredentialsNote =
+      'Estas credenciales son de acceso demo compartido. Úsalas solo para conocer la plataforma.';
+  static const String demoSharedPassword = 'CiervoDev#2026!';
+  static const String demoPanelCta = 'Abrir Panel Administrativo';
+  static const String demoAppCta = 'Ver registro de la app';
+
+  static const List<DemoCredential> demoPanelAccounts = [
+    DemoCredential(
+      title: 'Panel — Colombia',
+      subtitle: 'QA Beach Club Cartagena · Plan Black / Platinum',
+      email: 'qa.owner.platinum@ciervoclub.test',
+      password: demoSharedPassword,
+      country: 'CO',
+      note: 'Acceso completo al panel administrativo.',
+    ),
+    DemoCredential(
+      title: 'Panel — Chile',
+      subtitle: 'QA Empresa Valparaíso · Plan Empresarial',
+      email: 'qa.owner.enterprise@ciervoclub.test',
+      password: demoSharedPassword,
+      country: 'CL',
+      note: 'Plan empresarial para explorar funciones avanzadas.',
+    ),
+  ];
+
+  static const List<DemoCredential> demoMobileAccounts = [
+    DemoCredential(
+      title: 'App — Colombia',
+      subtitle: 'Plan Platinum',
+      email: 'qa.mobile.platinum@ciervoclub.test',
+      password: demoSharedPassword,
+      country: 'CO',
+      note: 'También sirve como domiciliario QA. Alternativa: qa.mobile.free@ciervoclub.test',
+    ),
+    DemoCredential(
+      title: 'App — Chile',
+      subtitle: 'Plan Free',
+      email: 'qa.mobile.cl.free@ciervoclub.test',
+      password: demoSharedPassword,
+      country: 'CL',
+      note: 'Alternativa Gold: qa.mobile.cl.gold@ciervoclub.test',
+    ),
+  ];
+
+  // CTA prueba 90 días
+  static const String trialEyebrow = 'OFERTA DE LANZAMIENTO';
+  static const String trialTitle = 'Prueba Ciervo gratis durante 90 días';
+  static const String trialSubtitle = 'Sin tarjetas de crédito. Sin compromisos.';
+  static const String trialDescription =
+      'Descubre cómo Ciervo puede ayudarte a conseguir más clientes, administrar tu negocio y aumentar tus ventas con una prueba gratuita de 90 días del panel administrativo.';
+  static const String trialCta = 'Empieza hoy mismo';
+
+  static const String merchantsCtaPrimary = 'Registrar mi comercio';
+  static const String merchantsSecondaryCta = 'Conocer los beneficios';
+  static const String panelComerciosLabel = 'Panel para comercios';
+
   // FAQ
   static const String faqTitle = 'Preguntas Frecuentes';
   static const List<FaqItem> faqItems = [
@@ -181,7 +291,7 @@ abstract final class ContentConstants {
     FaqItem(
       question: '¿Cómo puedo registrar mi negocio?',
       answer:
-          'Si eres un comercio, ingresa al panel administrativo desde el enlace de la página o contacta al equipo para registrarte.',
+          'Puedes completar el formulario de registro en esta página o ingresar al panel administrativo. Ofrecemos una prueba gratuita de 90 días del panel, sin tarjeta de crédito y sin compromisos.',
     ),
     FaqItem(
       question: '¿Qué métodos de pago existen?',
@@ -227,13 +337,18 @@ abstract final class ContentConstants {
   // Navbar
   static const List<NavItem> navItems = [
     NavItem(label: 'Inicio', sectionKey: 'hero'),
-    NavItem(label: 'Características', sectionKey: 'features'),
-    NavItem(label: 'Membresías', sectionKey: 'memberships'),
-    NavItem(label: 'Negocios', sectionKey: 'business'),
-    NavItem(label: 'FAQ', sectionKey: 'faq'),
+    NavItem(label: 'Descubre Ciervo', sectionKey: 'features'),
+    NavItem(label: 'Beneficios', sectionKey: 'memberships'),
+    NavItem(label: 'Para comercios', sectionKey: 'business'),
+    NavItem(label: 'Página web', sectionKey: 'digitalizacion-web'),
+    NavItem(label: 'Descarga la app', sectionKey: 'registro-usuario'),
     NavItem(label: 'Contacto', sectionKey: 'contact'),
   ];
   static const String navDownload = 'Reservar App';
+
+  // CTAs de conversión (navbar y hero)
+  static const String ctaRegisterCommerce = 'Registra tu comercio';
+  static const String ctaJoinUser = 'Únete a Ciervo';
 }
 
 class CountryPresence {
@@ -241,6 +356,36 @@ class CountryPresence {
 
   final String name;
   final String code;
+}
+
+class MerchantBenefit {
+  const MerchantBenefit({
+    this.eyebrow,
+    required this.title,
+    required this.description,
+  });
+
+  final String? eyebrow;
+  final String title;
+  final String description;
+}
+
+class DemoCredential {
+  const DemoCredential({
+    required this.title,
+    required this.subtitle,
+    required this.email,
+    required this.password,
+    required this.country,
+    this.note,
+  });
+
+  final String title;
+  final String subtitle;
+  final String email;
+  final String password;
+  final String country;
+  final String? note;
 }
 
 enum MembershipCategory { consumer, business, enterprise }

@@ -132,6 +132,41 @@ abstract final class LandingActions {
     await _launchExternalUrl(UrlConstants.whatsappUrl);
   }
 
+  /// Abre WhatsApp con un mensaje precargado (encuestas / cotizaciones).
+  static Future<bool> openWhatsappWithMessage(
+    BuildContext context, {
+    required String message,
+  }) async {
+    final number = UrlConstants.whatsappNumber;
+    if (number.isEmpty) {
+      showLinkUnavailable(context, 'WhatsApp');
+      return false;
+    }
+    final uri = Uri.parse(
+      'https://wa.me/$number?text=${Uri.encodeComponent(message)}',
+    );
+    try {
+      if (await canLaunchUrl(uri)) {
+        return await launchUrl(uri, mode: LaunchMode.externalApplication);
+      }
+      if (context.mounted) {
+        showSnackBar(
+          context,
+          'No se pudo abrir WhatsApp. Escríbenos al +$number.',
+        );
+      }
+      return false;
+    } catch (_) {
+      if (context.mounted) {
+        showSnackBar(
+          context,
+          'No se pudo abrir WhatsApp. Escríbenos al +$number.',
+        );
+      }
+      return false;
+    }
+  }
+
   static Future<void> openBusinessPanel(BuildContext context) async {
     if (UrlConstants.businessPanelUrl.isEmpty) {
       showSnackBar(

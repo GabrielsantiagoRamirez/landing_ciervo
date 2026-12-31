@@ -161,7 +161,7 @@ class _DataRequestPageState extends State<DataRequestPage> {
                 ),
                 const SizedBox(height: AppSpacing.md),
                 DropdownButtonFormField<DataRequestType>(
-                  value: _requestType,
+                  initialValue: _requestType,
                   decoration: const InputDecoration(
                     labelText: 'Tipo de solicitud',
                   ),

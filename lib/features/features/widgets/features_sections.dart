@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/content_constants.dart';
-import '../../../core/theme/app_breakpoints.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_typography.dart';
 import '../../../shared/cards/feature_card.dart';
 import '../../../shared/layout/animated_section.dart';
 import '../../../shared/layout/responsive_container.dart';
-import '../../../shared/widgets/animated_counter.dart';
+import '../../../shared/layout/responsive_grid.dart';
 import '../../../shared/widgets/section_title.dart';
 
 class StatsSection extends StatelessWidget {
@@ -15,40 +16,60 @@ class StatsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = AppBreakpoints.isMobile(context);
-    final crossCount = isMobile ? 2 : 4;
-
     return ResponsiveContainer(
       child: AnimatedSection(
-        child: GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: crossCount,
-            crossAxisSpacing: AppSpacing.md,
-            mainAxisSpacing: AppSpacing.md,
-            childAspectRatio: isMobile ? 1.1 : 1.4,
-          ),
-          itemCount: ContentConstants.stats.length,
-          itemBuilder: (context, index) {
-            final stat = ContentConstants.stats[index];
-            return Container(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: AppColors.divider),
-              ),
-              child: Center(
-                child: AnimatedCounter(
-                  value: stat.value,
-                  prefix: stat.prefix,
-                  label: stat.label,
-                  isText: stat.isText,
-                ),
-              ),
-            );
-          },
+        child: ResponsiveGrid(
+          mobileColumns: 2,
+          tabletColumns: 4,
+          desktopColumns: 4,
+          spacing: AppSpacing.md,
+          runSpacing: AppSpacing.md,
+          children: ContentConstants.stats
+              .map((stat) => _StatCard(stat: stat))
+              .toList(),
         ),
+      ),
+    );
+  }
+}
+
+class _StatCard extends StatelessWidget {
+  const _StatCard({required this.stat});
+
+  final StatItem stat;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.lg,
+      ),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        border: Border.all(color: AppColors.divider),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (stat.isText)
+            const Icon(Icons.verified_outlined, color: AppColors.gold, size: 36)
+          else
+            Text(
+              '${stat.prefix}${stat.value}',
+              textAlign: TextAlign.center,
+              style: AppTypography.sectionTitle(context).copyWith(
+                color: AppColors.gold,
+                fontSize: 36,
+              ),
+            ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            stat.label,
+            textAlign: TextAlign.center,
+            style: AppTypography.bodySmall(context),
+          ),
+        ],
       ),
     );
   }
@@ -59,15 +80,13 @@ class AboutSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = AppBreakpoints.isMobile(context);
-
     return ResponsiveContainer(
       child: AnimatedSection(
         child: Column(
           children: [
             SectionTitle(
               title: ContentConstants.aboutTitle,
-              alignment: isMobile ? TextAlign.center : TextAlign.center,
+              alignment: TextAlign.center,
             ),
             const SizedBox(height: AppSpacing.lg),
             Text(
@@ -92,9 +111,6 @@ class FeaturesGridSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = AppBreakpoints.isMobile(context);
-    final crossCount = isMobile ? 1 : (AppBreakpoints.isTablet(context) ? 2 : 3);
-
     final features = [
       (Icons.account_balance_wallet_outlined, ContentConstants.walletTitle,
           ContentConstants.walletDescription, 'wallet'),
@@ -128,25 +144,23 @@ class FeaturesGridSection extends StatelessWidget {
               alignment: TextAlign.center,
             ),
             const SizedBox(height: AppSpacing.xxl),
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: crossCount,
-                crossAxisSpacing: AppSpacing.md,
-                mainAxisSpacing: AppSpacing.md,
-                childAspectRatio: isMobile ? 0.85 : 0.9,
-              ),
-              itemCount: features.length,
-              itemBuilder: (context, index) {
-                final f = features[index];
-                return FeatureCard(
-                  icon: f.$1,
-                  title: f.$2,
-                  description: f.$3,
-                  onLearnMore: () => onLearnMore(f.$4),
-                );
-              },
+            ResponsiveGrid(
+              mobileColumns: 1,
+              tabletColumns: 2,
+              desktopColumns: 3,
+              largeDesktopColumns: 4,
+              minItemWidth: 260,
+              spacing: AppSpacing.md,
+              runSpacing: AppSpacing.md,
+              children: [
+                for (final f in features)
+                  FeatureCard(
+                    icon: f.$1,
+                    title: f.$2,
+                    description: f.$3,
+                    onLearnMore: () => onLearnMore(f.$4),
+                  ),
+              ],
             ),
           ],
         ),

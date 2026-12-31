@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_radius.dart';
-import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 
 class SecondaryButton extends StatefulWidget {
@@ -50,15 +49,16 @@ class _SecondaryButtonState extends State<SecondaryButton> {
           child: InkWell(
             onTap: enabled ? widget.onPressed : null,
             borderRadius: BorderRadius.circular(AppRadius.button),
+            focusColor: AppColors.gold.withValues(alpha: 0.2),
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: 12,
+                horizontal: 20,
+                vertical: 11,
               ),
               child: Text(
                 widget.label,
                 style: AppTypography.button(context).copyWith(
-                  fontSize: 15,
+                  fontSize: 14,
                   letterSpacing: 0.2,
                   color: filled
                       ? AppColors.primaryBlack

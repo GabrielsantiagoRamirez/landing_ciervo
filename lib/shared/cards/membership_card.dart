@@ -39,6 +39,7 @@ class _MembershipCardState extends State<MembershipCard> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeOut,
+        width: double.infinity,
         transform: Matrix4.translationValues(0, _hovered ? -4.0 : 0.0, 0),
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.md,

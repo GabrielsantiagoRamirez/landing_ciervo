@@ -4,6 +4,15 @@
 *.pyc
 *.swp
 .DS_Store
+
+# Variables de entorno y secretos (nunca versionar)
+.env
+.env.*
+!.env.example
+
+# Node / Netlify functions
+node_modules/
+.netlify/
 .atom/
 .build/
 .buildlog/

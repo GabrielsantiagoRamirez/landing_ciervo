@@ -4,7 +4,7 @@ abstract final class SeoConstants {
   static const String homeTitle =
       'Ciervo Club | Descubre negocios, eventos, reservas y más';
   static const String homeDescription =
-      'Ciervo Club conecta usuarios y negocios en una única plataforma para descubrir, reservar, comprar y disfrutar experiencias en Colombia.';
+      'Ciervo Club conecta usuarios y negocios en una única plataforma. Descubre negocios, reserva, compra y disfruta beneficios desde la app móvil, y registra tu comercio en la plataforma web. Disponible en Colombia y Chile.';
 
   static const String privacyTitle = 'Política de Privacidad | Ciervo Club';
   static const String privacyDescription =

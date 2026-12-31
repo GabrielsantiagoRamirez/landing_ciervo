@@ -1,0 +1,15 @@
+[
+    {
+      "relation": [
+        "delegate_permission/common.handle_all_urls",
+        "delegate_permission/common.get_login_creds"
+      ],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.company.ciervoclub",
+        "sha256_cert_fingerprints": [
+          "2E:93:8D:67:D6:96:17:9C:4C:69:9F:E6:F0:CC:86:32:C1:C9:50:43:E3:12:26:43:8A:3E:50:1A:DD:9C:D1:AF"
+        ]
+      }
+    }
+  ]

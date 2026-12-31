@@ -12,21 +12,40 @@ import '../../../shared/layout/animated_section.dart';
 import '../../../shared/layout/hero_background.dart';
 import '../../../shared/layout/responsive_container.dart';
 import '../../../shared/widgets/phone_mockup.dart';
+import '../../../shared/widgets/typewriter_digitize_text.dart';
 
-class HeroSection extends StatelessWidget {
+class HeroSection extends StatefulWidget {
   const HeroSection({
     super.key,
-    required this.onDownload,
-    required this.onExplore,
+    required this.onStartTrial,
+    required this.onExploreDemo,
   });
 
-  final VoidCallback onDownload;
-  final VoidCallback onExplore;
+  /// CTA principal: prueba gratuita / registro de comercio.
+  final VoidCallback onStartTrial;
+
+  /// CTA secundaria: demo del panel o de la app.
+  final VoidCallback onExploreDemo;
+
+  @override
+  State<HeroSection> createState() => _HeroSectionState();
+}
+
+class _HeroSectionState extends State<HeroSection> {
+  bool _titleDone = false;
+  bool _subtitleDone = false;
+
+  bool get _actionsVisible => _titleDone && _subtitleDone;
 
   @override
   Widget build(BuildContext context) {
     final isMobile = AppBreakpoints.isMobile(context);
     final isTablet = AppBreakpoints.isTablet(context);
+
+    const mockup = PhoneMockup(
+      imagePath: 'assets/images/inicio.png',
+      maxWidth: 300,
+    );
 
     return HeroBackground(
       child: ResponsiveContainer(
@@ -36,8 +55,9 @@ class HeroSection extends StatelessWidget {
                 children: [
                   _buildContent(context, isMobile, isTablet),
                   const SizedBox(height: AppSpacing.xxl),
-                  const PhoneMockup(
-                    imagePath: 'assets/images/search.png',
+                  AnimatedSection(
+                    delay: const Duration(milliseconds: 400),
+                    child: mockup,
                   ),
                 ],
               )
@@ -46,8 +66,9 @@ class HeroSection extends StatelessWidget {
                 children: [
                   Expanded(child: _buildContent(context, isMobile, isTablet)),
                   const SizedBox(width: AppSpacing.xxxl),
-                  const PhoneMockup(
-                    imagePath: 'assets/images/search.png',
+                  AnimatedSection(
+                    delay: const Duration(milliseconds: 500),
+                    child: mockup,
                   ),
                 ],
               ),
@@ -56,48 +77,94 @@ class HeroSection extends StatelessWidget {
   }
 
   Widget _buildContent(BuildContext context, bool isMobile, bool isTablet) {
-    return AnimatedSection(
-      child: Column(
-        crossAxisAlignment:
-            isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
-        children: [
-          Text(
-            ContentConstants.heroTitle,
-            textAlign: isMobile ? TextAlign.center : TextAlign.start,
-            style: AppTypography.hero(
-              context,
-              isMobile: isMobile,
-              isTablet: isTablet,
-            ),
+    final align =
+        isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start;
+    final textAlign = isMobile ? TextAlign.center : TextAlign.start;
+
+    return Column(
+      crossAxisAlignment: align,
+      children: [
+        TypewriterDigitizeText(
+          text: ContentConstants.heroTitle,
+          textAlign: textAlign,
+          style: AppTypography.hero(
+            context,
+            isMobile: isMobile,
+            isTablet: isTablet,
           ),
-          const SizedBox(height: AppSpacing.md),
-          Text(
-            ContentConstants.heroSubtitle,
-            textAlign: isMobile ? TextAlign.center : TextAlign.start,
+          charDuration: const Duration(milliseconds: 36),
+          startDelay: const Duration(milliseconds: 180),
+          onCompleted: () {
+            if (!_titleDone) setState(() => _titleDone = true);
+          },
+        ),
+        const SizedBox(height: AppSpacing.md),
+        if (_titleDone)
+          TypewriterDigitizeText(
+            key: const ValueKey('hero-subtitle'),
+            text: ContentConstants.heroSubtitle,
+            textAlign: textAlign,
             style: AppTypography.body(context).copyWith(
               fontSize: isMobile ? 16 : 18,
+              height: 1.5,
+            ),
+            charDuration: const Duration(milliseconds: 14),
+            startDelay: const Duration(milliseconds: 120),
+            showCursor: true,
+            onCompleted: () {
+              if (!_subtitleDone) setState(() => _subtitleDone = true);
+            },
+          )
+        else
+          Opacity(
+            opacity: 0,
+            child: Text(
+              ContentConstants.heroSubtitle,
+              textAlign: textAlign,
+              style: AppTypography.body(context).copyWith(
+                fontSize: isMobile ? 16 : 18,
+                height: 1.5,
+              ),
             ),
           ),
-          const SizedBox(height: AppSpacing.xl),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
-            children: [
-              PrimaryButton(
-                label: ContentConstants.heroPrimaryCta,
-                onPressed: onDownload,
+        const SizedBox(height: AppSpacing.xl),
+        AnimatedOpacity(
+          opacity: _actionsVisible ? 1 : 0,
+          duration: const Duration(milliseconds: 500),
+          curve: Curves.easeOut,
+          child: AnimatedSlide(
+            offset: _actionsVisible ? Offset.zero : const Offset(0, 0.12),
+            duration: const Duration(milliseconds: 500),
+            curve: Curves.easeOutCubic,
+            child: IgnorePointer(
+              ignoring: !_actionsVisible,
+              child: Column(
+                crossAxisAlignment: align,
+                children: [
+                  Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
+                    alignment:
+                        isMobile ? WrapAlignment.center : WrapAlignment.start,
+                    children: [
+                      PrimaryButton(
+                        label: ContentConstants.heroPrimaryCta,
+                        onPressed: widget.onStartTrial,
+                      ),
+                      SecondaryButton(
+                        label: ContentConstants.heroSecondaryCta,
+                        onPressed: widget.onExploreDemo,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  _MerchantLoginLink(centered: isMobile),
+                ],
               ),
-              SecondaryButton(
-                label: ContentConstants.heroSecondaryCta,
-                onPressed: onExplore,
-              ),
-            ],
+            ),
           ),
-          const SizedBox(height: AppSpacing.md),
-          _MerchantLoginLink(centered: isMobile),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

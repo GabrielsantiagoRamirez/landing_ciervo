@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_radius.dart';
-import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 
 class PrimaryButton extends StatefulWidget {
@@ -73,11 +72,12 @@ class _PrimaryButtonState extends State<PrimaryButton> {
             child: InkWell(
               onTap: enabled ? widget.onPressed : null,
               borderRadius: BorderRadius.circular(AppRadius.button),
+              focusColor: AppColors.goldDark.withValues(alpha: 0.45),
               child: Container(
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.md,
-                  vertical: 12,
+                  horizontal: 20,
+                  vertical: 11,
                 ),
                 child: widget.isLoading
                     ? const SizedBox(
@@ -92,7 +92,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
                         widget.label,
                         style: AppTypography.button(context).copyWith(
                           color: AppColors.primaryBlack,
-                          fontSize: 15,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0.2,
                         ),

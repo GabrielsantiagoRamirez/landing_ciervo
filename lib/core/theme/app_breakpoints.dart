@@ -26,24 +26,25 @@ abstract final class AppBreakpoints {
     return size == ScreenSize.desktop || size == ScreenSize.largeDesktop;
   }
 
-  static double maxContentWidth(BuildContext context) {
-    final size = of(context);
-    return switch (size) {
-      ScreenSize.mobile => double.infinity,
-      ScreenSize.tablet => 960,
-      ScreenSize.desktop => 1200,
-      ScreenSize.largeDesktop => 1400,
-    };
-  }
+  /// Ancho máximo del contenido. `null` / infinito = ocupar todo el viewport
+  /// (con padding lateral). Antes había tope 960–1400 que dejaba bandas vacías.
+  static double maxContentWidth(BuildContext context) => double.infinity;
 
   static EdgeInsets horizontalPadding(BuildContext context) {
-    final size = of(context);
-    return switch (size) {
-      ScreenSize.mobile => const EdgeInsets.symmetric(horizontal: 16),
-      ScreenSize.tablet => const EdgeInsets.symmetric(horizontal: 32),
-      ScreenSize.desktop => const EdgeInsets.symmetric(horizontal: 48),
-      ScreenSize.largeDesktop => const EdgeInsets.symmetric(horizontal: 64),
-    };
+    final width = MediaQuery.sizeOf(context).width;
+    if (width <= mobileMax) {
+      return const EdgeInsets.symmetric(horizontal: 16);
+    }
+    if (width <= tabletMax) {
+      return const EdgeInsets.symmetric(horizontal: 24);
+    }
+    if (width <= 1280) {
+      return const EdgeInsets.symmetric(horizontal: 32);
+    }
+    if (width <= desktopMax) {
+      return const EdgeInsets.symmetric(horizontal: 40);
+    }
+    return const EdgeInsets.symmetric(horizontal: 48);
   }
 
   static double sectionVerticalPadding(BuildContext context) {

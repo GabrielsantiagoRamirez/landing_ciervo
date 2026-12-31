@@ -1,0 +1,29 @@
+# Configuración de despliegue en Netlify para la landing (Flutter Web) y sus
+# funciones serverless de envío de correo.
+
+[build]
+  # Netlify no trae Flutter preinstalado: se clona la versión estable y se
+  # compila. Si prefieres, compila localmente (flutter build web --release) y
+  # despliega la carpeta build/web; en ese caso deja `command` vacío.
+  command = "if [ ! -d \"$HOME/flutter\" ]; then git clone https://github.com/flutter/flutter.git -b stable --depth 1 $HOME/flutter; fi && export PATH=\"$PATH:$HOME/flutter/bin\" && flutter config --enable-web && flutter pub get && flutter build web --release"
+  publish = "build/web"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Las funciones tienen prioridad; esta regla explícita evita que el SPA
+# fallback las intercepte.
+[[redirects]]
+  from = "/.netlify/functions/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# SPA fallback de Flutter Web.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -4,8 +4,16 @@ abstract final class UrlConstants {
   /// Completar cuando la app esté en App Store.
   static const String appStoreUrl = '';
   static const String businessPanelUrl = 'https://admin.ciervo.club/login';
-  static const String contactEmail = 'gabrielsabtiago716@gmail.com';
-  static const String whatsappUrl = '';
+
+  /// Rutas de las funciones serverless de Netlify (mismo origen que la landing).
+  static const String registerCommercePath =
+      '/.netlify/functions/register-commerce';
+  static const String registerUserPath = '/.netlify/functions/register-user';
+
+  static const String contactEmail = 'soporte@ciervo.club';
+  /// WhatsApp comercial / cotizaciones (formato internacional sin + ni espacios).
+  static const String whatsappNumber = '573214291986';
+  static const String whatsappUrl = 'https://wa.me/$whatsappNumber';
   static const String supportUrl = '/support';
 
   static const String privacy = '/privacy';

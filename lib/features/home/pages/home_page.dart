@@ -12,8 +12,12 @@ import '../../features/widgets/features_sections.dart';
 import '../../footer/widgets/footer_section.dart';
 import '../../hero/widgets/hero_section.dart';
 import '../../memberships/widgets/memberships_section.dart';
+import '../../merchants/widgets/merchants_journey_section.dart';
 import '../../presence/widgets/presence_section.dart';
+import '../../registration/widgets/commerce_registration_section.dart';
+import '../../registration/widgets/user_registration_section.dart';
 import '../../wallet/widgets/detail_sections.dart';
+import '../../web_survey/widgets/web_digitization_survey_section.dart';
 import '../../../shared/widgets/glass_navbar.dart';
 
 class HomePage extends StatefulWidget {
@@ -26,6 +30,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final _scrollController = ScrollController();
   bool _scrolled = false;
+  bool _menuOpen = false;
   ContactIntent? _contactIntent;
 
   final _sectionKeys = <String, GlobalKey>{
@@ -40,7 +45,9 @@ class _HomePageState extends State<HomePage> {
     'kids': GlobalKey(),
     'memberships': GlobalKey(),
     'business': GlobalKey(),
-    'download': GlobalKey(),
+    'registro-comercio': GlobalKey(),
+    'digitalizacion-web': GlobalKey(),
+    'registro-usuario': GlobalKey(),
     'faq': GlobalKey(),
     'contact': GlobalKey(),
   };
@@ -73,7 +80,14 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  void _scrollToDownload() => _navigateToSection('download');
+  void _toggleMenu() => setState(() => _menuOpen = !_menuOpen);
+
+  void _closeMenu() {
+    if (_menuOpen) setState(() => _menuOpen = false);
+  }
+
+  void _scrollToDownload() => _navigateToSection('registro-usuario');
+  void _scrollToCommerceForm() => _navigateToSection('registro-comercio');
 
   void _goToContact(ContactIntent intent) {
     setState(() => _contactIntent = intent);
@@ -101,23 +115,50 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final menuVisible = isCompactNav(context) && _menuOpen;
+
     return Scaffold(
       body: Stack(
         children: [
           CustomScrollView(
             controller: _scrollController,
+            physics:
+                menuVisible ? const NeverScrollableScrollPhysics() : null,
             slivers: [
               SliverToBoxAdapter(
                 child: KeyedSubtree(
                   key: _sectionKeys['hero'],
                   child: HeroSection(
-                    onDownload: _scrollToDownload,
-                    onExplore: () => _navigateToSection('features'),
+                    onStartTrial: _scrollToCommerceForm,
+                    onExploreDemo: () => _navigateToSection('business'),
                   ),
                 ),
               ),
               const SliverToBoxAdapter(child: StatsSection()),
               const SliverToBoxAdapter(child: PresenceSection()),
+              SliverToBoxAdapter(
+                child: KeyedSubtree(
+                  key: _sectionKeys['business'],
+                  child: MerchantsJourneySection(
+                    onStartTrial: _scrollToCommerceForm,
+                    onTryApp: _scrollToDownload,
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: KeyedSubtree(
+                  key: _sectionKeys['registro-comercio'],
+                  child: CommerceRegistrationSection(
+                    onBackHome: () => _navigateToSection('hero'),
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: KeyedSubtree(
+                  key: _sectionKeys['digitalizacion-web'],
+                  child: const WebDigitizationSurveySection(),
+                ),
+              ),
               const SliverToBoxAdapter(child: AboutSection()),
               SliverToBoxAdapter(
                 child: KeyedSubtree(
@@ -176,19 +217,11 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ),
-              SliverToBoxAdapter(
-                child: KeyedSubtree(
-                  key: _sectionKeys['business'],
-                  child: BusinessSection(
-                    onRegisterBusiness: _onRegisterBusiness,
-                  ),
-                ),
-              ),
               const SliverToBoxAdapter(child: SecuritySection()),
               SliverToBoxAdapter(
                 child: KeyedSubtree(
-                  key: _sectionKeys['download'],
-                  child: const DownloadSection(),
+                  key: _sectionKeys['registro-usuario'],
+                  child: const UserRegistrationSection(),
                 ),
               ),
               SliverToBoxAdapter(
@@ -210,6 +243,19 @@ class _HomePageState extends State<HomePage> {
               ),
             ],
           ),
+          if (menuVisible)
+            Positioned(
+              top: kNavbarHeightCompact,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: MobileNavMenu(
+                onNavTap: _navigateToSection,
+                onRegisterCommerce: _scrollToCommerceForm,
+                onJoinUser: _scrollToDownload,
+                onClose: _closeMenu,
+              ),
+            ),
           Positioned(
             top: 0,
             left: 0,
@@ -217,7 +263,10 @@ class _HomePageState extends State<HomePage> {
             child: GlassNavbar(
               scrolled: _scrolled,
               onNavTap: _navigateToSection,
-              onDownloadTap: _scrollToDownload,
+              onRegisterCommerce: _scrollToCommerceForm,
+              onJoinUser: _scrollToDownload,
+              menuOpen: menuVisible,
+              onMenuToggle: _toggleMenu,
             ),
           ),
         ],

@@ -24,7 +24,7 @@ class _CiervoLogoState extends State<CiervoLogo> {
   bool _hovered = false;
 
   double get _height => switch (widget.size) {
-        CiervoLogoSize.compact => 72,
+        CiervoLogoSize.compact => 44,
         CiervoLogoSize.standard => 112,
         CiervoLogoSize.large => 148,
       };

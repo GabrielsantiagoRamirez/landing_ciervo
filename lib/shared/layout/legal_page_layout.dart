@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/url_constants.dart';
-import '../../core/services/landing_actions.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
@@ -118,7 +117,8 @@ class _LegalPageLayoutState extends State<LegalPageLayout> {
             child: GlassNavbar(
               scrolled: _scrolled,
               onNavTap: (_) => _goHome(),
-              onDownloadTap: () => LandingActions.showComingSoonApp(context),
+              onRegisterCommerce: _goHome,
+              onJoinUser: _goHome,
             ),
           ),
         ],
